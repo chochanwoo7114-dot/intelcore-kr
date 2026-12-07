@@ -52,7 +52,7 @@ html body .okb-ctrl button:focus-visible{outline:3px solid var(--brand,#333);out
 @media (max-width:560px){html body .okb-page{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}html body .okb-card figcaption span{display:none}}
 </style>
 <style id="gip-unity">
-/* gip-unity v1 — 10개 사이트 공통 통일 레이어(구조·간격·패밀리 바·푸터·접근성). 색과 서체는 각 사이트 :root 토큰이 정한다. */
+/* gip-unity v1 — 24개 사이트 공통 통일 레이어(구조·간격·패밀리 바·푸터·접근성). 색과 서체는 각 사이트 :root 토큰이 정한다. */
 :root{--u-space-1:4px;--u-space-2:8px;--u-space-3:12px;--u-space-4:16px;--u-space-5:24px;--u-space-6:32px;--u-space-7:48px;--u-space-8:72px;--u-radius:10px;--u-max:1180px;--u-measure:65ch}
 .gip-family{display:flex;gap:var(--u-space-4);align-items:center;overflow-x:auto;padding:6px max(16px,calc((100% - var(--u-max))/2));font:500 13px/1.4 var(--font-body);background:var(--ink);color:var(--paper);white-space:nowrap;scrollbar-width:none}
 .gip-family a{color:inherit;opacity:.72;text-decoration:none}.gip-family a:hover,.gip-family a[aria-current="page"]{opacity:1;text-decoration:underline;text-underline-offset:3px}
@@ -891,7 +891,7 @@ html body .to-top.on{opacity:1;pointer-events:auto}
 </style></head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
-<nav class="gip-family" data-corner="family" aria-label="GIP 패밀리 사이트"><strong>GIP FAMILY</strong><a href="https://globalinvestpartner.com">GIP 지주</a><a href="https://intelcore.kr">INTELCORE</a><a href="https://intelcore.kr/qlens" aria-current="page">Q-Lens</a><a href="https://bizauto.co.kr">BIZAUTO</a><a href="https://policyfund.co.kr">Policy Fund</a><a href="https://newsengineai.com">NewsEngine</a><a href="https://kidsmoneyai.com">KidsMoney</a><a href="https://globalinvestpartner.com/media">Media & IR</a><a href="https://intelcore.kr/radar">StockRadar</a><a href="https://intelcore.kr/solo">SOLO AI</a><a href="https://intelcore.kr/lens">LENS AI</a><a href="https://intelcore.kr/crew">MONTHLY CREW</a><a href="https://intelcore.kr/vibe">VIBE BUILD</a><a href="https://intelcore.kr/agent">AGENT OPS</a><a href="https://intelcore.kr/d2c">D2C LAB</a><a href="https://intelcore.kr/saas">MICRO SAAS</a><a href="https://intelcore.kr/agentbuild">AGENT BUILD</a><a href="https://intelcore.kr/creator">CREATOR SCHOOL</a><a href="https://intelcore.kr/content">CONTENT FACTORY</a><a href="https://intelcore.kr/niche">NICHE LAB</a></nav>
+<style id="gip-fam-tap">html body .gip-family a{min-height:24px;display:inline-flex;align-items:center}</style><nav class="gip-family" data-corner="family" aria-label="GIP 패밀리 24개 사이트"><strong>GIP FAMILY 24</strong><a href="https://globalinvestpartner.com">GIP 지주</a><a href="https://intelcore.kr">INTELCORE</a><a href="https://intelcore.kr/qlens" aria-current="page">Q-LENS</a><a href="https://bizauto.co.kr">BIZAUTO</a><a href="https://policyfund.co.kr">POLICY FUND</a><a href="https://bojo24.co.kr">BOJO24</a><a href="https://kidsmoneyai.com">KIDSMONEY</a><a href="https://newsengineai.com">NEWS ENGINE</a><a href="https://intelcore.kr/solo/">SOLO AI</a><a href="https://matgimai.com">MATGIM AI</a><a href="https://baroapp.kr">BARO APP</a><a href="https://www.fingame.kr">FINGAME</a><a href="https://www.gipax.kr">GIP-AITX</a><a href="https://www.gipax.kr/agentbuild">AGENT BUILD</a><a href="https://www.gipax.kr/agentops">AGENT OPS</a><a href="https://www.gipax.kr/vibe">VIBE BUILD</a><a href="https://www.gipax.kr/saas">MICRO SAAS</a><a href="https://www.gipax.kr/d2c">D2C LAB</a><a href="https://www.gipax.kr/crew">MONTHLY CREW</a><a href="https://www.gipax.kr/lens">LENS AI</a><a href="https://www.gipax.kr/content">CONTENT FACTORY</a><a href="https://www.gipax.kr/creator">CREATOR SCHOOL</a><a href="https://www.gipax.kr/niche">NICHE LAB</a><a href="https://www.gipax.kr/reserve">GIP RESERVE</a></nav>
 
 <header class="site-head">
   <div class="u-wrap">
@@ -1062,7 +1062,7 @@ html body .gmh-btns a{white-space:nowrap;display:inline-flex;align-items:center;
 :root{--ink:#0D1117;--paper:#F4F5F7;--accent:#E5484D;--accent2:#30A46C;--surface:#FFFFFF;--board:#0D1117;--board-ink:#E6EDF3;--muted:#57606A;--line:#D0D7DE;--grid:rgba(13,17,23,.07);--font-display:&#x27;Do Hyeon&#x27;,&#x27;IBM Plex Sans KR&#x27;,&#x27;Apple SD Gothic Neo&#x27;,sans-serif;--font-body:&#x27;IBM Plex Sans KR&#x27;,&#x27;Apple SD Gothic Neo&#x27;,&#x27;Malgun Gothic&#x27;,sans-serif;--font-mono:&#x27;IBM Plex Mono&#x27;,ui-monospace,&#x27;SFMono-Regular&#x27;,monospace;color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme=&quot;light&quot;]){--ink:#E6EDF3;--paper:#0B0F14;--surface:#121821;--board:#05080C;--board-ink:#E6EDF3;--muted:#9AA6B2;--line:#26303B;--grid:rgba(230,237,243,.06);--accent:#F2555A;color-scheme:dark}}
 :root[data-theme=&quot;dark&quot;]{--ink:#E6EDF3;--paper:#0B0F14;--surface:#121821;--board:#05080C;--board-ink:#E6EDF3;--muted:#9AA6B2;--line:#26303B;--grid:rgba(230,237,243,.06);--accent:#F2555A;color-scheme:dark}
-/* gip-unity v1 — 10개 사이트 공통 통일 레이어(구조·간격·패밀리 바·푸터·접근성). 색과 서체는 각 사이트 :root 토큰이 정한다. */
+/* gip-unity v1 — 24개 사이트 공통 통일 레이어(구조·간격·패밀리 바·푸터·접근성). 색과 서체는 각 사이트 :root 토큰이 정한다. */
 :root{--u-space-1:4px;--u-space-2:8px;--u-space-3:12px;--u-space-4:16px;--u-space-5:24px;--u-space-6:32px;--u-space-7:48px;--u-space-8:72px;--u-radius:10px;--u-max:1180px;--u-measure:65ch}
 .gip-family{display:flex;gap:var(--u-space-4);align-items:center;overflow-x:auto;padding:6px max(16px,calc((100% - var(--u-max))/2));font:500 12px/1.4 var(--font-body);background:var(--ink);color:var(--paper);white-space:nowrap;scrollbar-width:none}
 .gip-family a{color:inherit;opacity:.72;text-decoration:none}.gip-family a:hover,.gip-family a[aria-current=&quot;page&quot;]{opacity:1;text-decoration:underline;text-underline-offset:3px}
@@ -1661,7 +1661,7 @@ html body{background:transparent}body&gt;*:not(main){display:none!important}main
     &lt;div class=&quot;sec-h&quot;&gt;
       &lt;span class=&quot;eyebrow&quot;&gt;BOOKSTORE · 책 판매 코너&lt;/span&gt;
       &lt;h2&gt;StockRadar가 고른 1차 도서&lt;/h2&gt;
-&lt;!-- gip-bookshelf v1 — 10개 사이트 공통 책 진열대: 1권씩 표지·제목·부제·중간 제목 5·가격·결제, 10권 롤링, 번호 1~10(100권) × 테마 10(1,000권) --&gt;
+&lt;!-- gip-bookshelf v1 — 24개 사이트 공통 책 진열대: 1권씩 표지·제목·부제·중간 제목 5·가격·결제, 10권 롤링, 번호 1~10(100권) × 테마 10(1,000권) --&gt;
 &lt;style&gt;
 .gs{margin:0 0 var(--u-space-6,32px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:14px;padding:clamp(14px,2.5vw,24px);background:color-mix(in srgb,var(--paper) 92%,var(--accent) 8%);font-family:var(--font-body)}
 .gs-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -2243,7 +2243,7 @@ html body{background:transparent}body&gt;*:not(main){display:none!important}main
     <div class="sec-head">
       <p class="eyebrow">Bookstore · INTELCORE 북스 판매</p>
       <div><h2 id="bs-t">책 판매 코너 — 1차 10권 「AGI 금융 대전환」</h2>
-<!-- gip-bookshelf v1 — 10개 사이트 공통 책 진열대: 1권씩 표지·제목·부제·중간 제목 5·가격·결제, 10권 롤링, 번호 1~10(100권) × 테마 10(1,000권) -->
+<!-- gip-bookshelf v1 — 24개 사이트 공통 책 진열대: 1권씩 표지·제목·부제·중간 제목 5·가격·결제, 10권 롤링, 번호 1~10(100권) × 테마 10(1,000권) -->
 <style>
 .gs{margin:0 0 var(--u-space-6,32px);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);border-radius:14px;padding:clamp(14px,2.5vw,24px);background:color-mix(in srgb,var(--paper) 92%,var(--accent) 8%);font-family:var(--font-body)}
 .gs-top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:14px}
