@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://intelcore.kr/sitemap.xml
+
+#DaumWebMasterTool:ffebeea4f2f7748c3cc8d590997f169aa87946b788652314ca25e6b62e58032a:uEwY9d4V/BGPkzpGIDivrQ==
