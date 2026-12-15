@@ -61,7 +61,7 @@ cur='v0'; off=S[0][1]
 for i in range(1,n):
     fc+=f'[{cur}][v{i}]xfade=transition=fade:duration=0.6:offset={off:.2f}[x{i}];'; cur=f'x{i}'; off+=S[i][1]
 total=off+0.6
-fc+=f"aevalsrc='0.05*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*0.25*t))+0.04*sin(2*PI*277.18*t)+0.035*sin(2*PI*329.63*t)':s=44100:d={total:.2f},afade=t=in:d=1,afade=t=out:st={total-1.5:.2f}:d=1.5[a]"
+fc+=f"anullsrc=r=44100:cl=stereo,atrim=0:{total:.2f}[a]"
 cmd=['ffmpeg','-y','-loglevel','error']+args+['-filter_complex',fc,'-map',f'[{cur}]','-map','[a]','-t',f'{total:.2f}','-c:v','libx264','-preset','veryfast','-crf','21','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','ep01.mp4']
 subprocess.run(cmd,check=True); print('total',total)
 # thumbnail (first)
