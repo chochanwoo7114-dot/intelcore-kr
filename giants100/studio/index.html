@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIANTS STUDIO — 금융 위인 책·영상 기획 스튜디오 | GIP</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#F6F4EE;color:#1F1A10}
+header{background:#14110A;color:#F5E9C8;padding:18px 16px;border-bottom:3px solid #C9A24B}header b{font-family:"Noto Serif KR",serif;font-size:22px}header span{color:#C9A24B;font-size:13px;margin-left:8px}
+.wrap{max-width:1280px;margin:0 auto;padding:16px;display:grid;grid-template-columns:300px 1fr;gap:16px}
+aside{background:#fff;border:1px solid #E6DCC4;border-radius:12px;padding:12px;height:calc(100vh - 110px);position:sticky;top:12px;display:flex;flex-direction:column}
+aside input{width:100%;padding:8px 10px;border:1px solid #D6CBB0;border-radius:8px;font:inherit;margin-bottom:8px}
+#list{overflow:auto;flex:1}#list button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:7px;cursor:pointer;font:inherit;font-size:14px}#list button:hover,#list button.on{background:#F5E9C8}#list small{color:#8B8170;font-size:11.5px;margin-left:4px}
+main{min-width:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{border:1px solid #D6CBB0;background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}.tabs button.on{background:#14110A;color:#C9A24B;border-color:#14110A}
+.card{background:#fff;border:1px solid #E6DCC4;border-radius:12px;padding:16px;margin-bottom:12px}.card h2{margin:0 0 6px;font-family:"Noto Serif KR",serif}.meta{color:#8A6A1F;font-size:13px;margin-bottom:8px}
+pre{white-space:pre-wrap;word-break:keep-all;background:#FBF8F0;border:1px solid #EEE4CC;border-radius:10px;padding:12px;font:14px/1.75 "Noto Sans KR",sans-serif;margin:0}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.act button{border:0;background:#C9A24B;color:#14110A;font-weight:900;border-radius:9px;padding:9px 13px;cursor:pointer;font:inherit}.act button.s{background:#14110A;color:#F5E9C8}
+textarea{width:100%;min-height:180px;border:1px solid #D6CBB0;border-radius:10px;padding:10px;font:14px/1.7 "Noto Sans KR",sans-serif}
+.flag{border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px}.flag.bad{background:#FEF2F2;border:1px solid #FCA5A5}.flag.ok{background:#F0FDF4;border:1px solid #86EFAC}
+.nt{font-size:12px;color:#8B8170;margin-top:8px;line-height:1.6}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}aside{height:300px;position:static}}
+</style></head><body>
+<header><b>GIANTS STUDIO</b><span>대가 1명 고르면 책 장 기획·유튜브 대본·쇼츠·썸네일·카드 뉴스·저작권 점검을 한 번에</span></header>
+<div class="wrap">
+<aside><input id="q" placeholder="대가 이름·투자 스타일 검색"><div id="list">불러오는 중…</div></aside>
+<main>
+<div class="card" id="head"><h2>왼쪽에서 대가를 고르세요</h2></div>
+<div class="tabs" id="tabs"></div>
+<div class="card"><pre id="out"></pre><div class="act"><button id="cp">복사</button><button class="s" id="md">전체 기획안 .md 내려받기</button><button class="s" id="js">쇼츠 대본 JSON 내려받기</button></div><p class="nt">초안은 GIP 틀로 자동 생성됩니다. 사실(연도·수치)은 출처를 붙여 확인하고, 실제 어록은 넣지 마세요. 내보내기 전 "저작권 점검" 탭을 꼭 통과시키세요.</p></div>
+<div class="card" id="chk" hidden><h2>저작권·표현 점검기</h2><p class="nt">원고·대본을 붙여 넣으면 따옴표 인용, 어록 표현, 과장·투자 권유 표현, 긴 영어 문장(번역 인용 의심)을 찾아냅니다.</p><textarea id="ta" placeholder="여기에 원고를 붙여 넣으세요"></textarea><div class="act"><button id="run">점검하기</button></div><div id="res"></div></div>
+</main></div>
+<script>
+(function(){
+var D=[],cur=null,tab='book',$=function(i){return document.getElementById(i)};
+var SK={'가치투자·안전마진':['PBR과 안전마진','주가순자산비율(PBR)로 장부가 대비 가격을 재고, 내재가치와의 차이를 계산한다'],'우량기업·장기보유':['ROE와 해자','자기자본이익률(ROE)로 돈을 잘 버는 회사를 고르고, 그 이익이 지켜지는 이유(해자)를 적는다'],'성장주':['PEG로 성장값 따지기','PER을 이익 성장률로 나눈 PEG로 성장에 비싼 값을 치르는지 본다'],'역발상·글로벌':['비관 지표 읽기','공포·탐욕 지표와 신저가 비율로 비관이 극에 달한 구간을 찾는다'],'인덱스·자산배분':['수수료와 분산','보수 1%가 30년 뒤 수익을 얼마나 깎는지 복리로 계산한다'],'계량·학술':['팩터 이해','가치·모멘텀·퀄리티 팩터가 무엇을 재는지 숫자로 본다'],'투자 심리·행동재무':['행동 편향 점검','확증·손실회피·과신 편향을 매매 일지로 점검한다'],'추세·수급 관찰':['이동평균과 거래량','이동평균선 위치와 거래량 증가로 추세를 확인한다'],'글로벌 매크로':['금리·환율 읽기','기준금리와 환율 변화가 업종별 이익에 주는 영향을 본다'],'회의론·공매도 분석':['재무 경고 신호','매출채권·재고 급증, 영업현금흐름 마이너스 같은 위험 신호를 찾는다'],'행동주의·이벤트':['지배구조 읽기','배당 성향·자사주·이사회 구성으로 주주 가치를 본다'],'채권·크레딧':['금리와 듀레이션','금리가 1% 오를 때 채권 가격이 얼마나 움직이는지 듀레이션으로 계산한다'],'벤처·혁신 투자':['단위 경제 읽기','고객 1명당 이익(LTV)과 획득 비용(CAC)으로 성장의 질을 본다']};
+function sk(o){return SK[o.school]||['재무제표 기본','매출·이익·현금흐름 세 줄로 회사를 읽는다'];}
+fetch('../data.json').then(function(r){return r.json()}).then(function(d){D=d;list('');pick(D[0]);});
+function list(q){$('list').innerHTML=D.filter(function(o){return !q||(o.name+o.en+o.school).toLowerCase().indexOf(q.toLowerCase())>=0}).map(function(o){return '<button data-n="'+o.no+'"'+(cur&&cur.no===o.no?' class="on"':'')+'>'+String(o.no).padStart(3,'0')+' '+o.name+'<small>'+o.school+'</small></button>';}).join('');}
+$('q').oninput=function(){list(this.value)};$('list').onclick=function(e){var b=e.target.closest('button');if(b)pick(D.find(function(o){return o.no==b.dataset.n}));};
+var T=[['book','책 장 기획(50쪽)'],['long','롱폼 대본(8~10분)'],['short','쇼츠 대본(45초)'],['thumb','썸네일 훅 5'],['card','카드 뉴스 5장'],['sales','판매 문구'],['chk','저작권 점검']];
+$('tabs').innerHTML=T.map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('');
+$('tabs').onclick=function(e){var b=e.target.closest('button');if(b){tab=b.dataset.t;render();}};
+function pick(o){cur=o;list($('q').value);var s=sk(o);$('head').innerHTML='<h2>'+o.name+' <span style="font-size:15px;color:#8B8170">'+o.en+' · '+o.era+'</span></h2><div class="meta">'+o.school+' · 대표 방법: '+o.method+' · 연결 증권 스킬: <b>'+s[0]+'</b> · <a href="'+o.url+'" target="_blank">교과서 페이지</a></div><div>'+o.one+'</div><div class="nt">GIP 원칙(자체 집필): '+o.maxim+'</div>';render();}
+function book(o){var s=sk(o);return '『'+o.name+' — '+o.school+'』 50쪽 집필 기획안\n\n1장 어떤 사람인가 (6쪽) — '+o.era+' · 시대 배경과 투자 출발점. 생몰년·이력은 공개 자료 출처 표기\n2장 핵심 철학 (6쪽) — '+o.one+'\n3장 대표 방법 (8쪽) — '+o.method+' · 단계별 도해 2개\n4장 증권 스킬 실습 (8쪽) — '+s[0]+': '+s[1]+' · 한국 시장 예시 계산(가상 숫자임을 표기)\n5장 결정적 장면 (6쪽) — 공개 기록으로 확인되는 사건만, 날짜·출처 포함\n6장 한계와 반론 (5쪽) — '+o.limits+'\n7장 오늘 적용하는 법 (6쪽) — 점검표 5줄: '+(o.check||[]).join(' / ')+'\n8장 AI에게 묻는 법 (5쪽) — 이 대가의 방법으로 종목을 점검하는 질문 10개\n\nGIP 원칙(자체 집필): '+o.maxim+'\n\n편집 메모: 실제 어록 인용 금지 · 인물 사진 사용 금지 · 투자 권유 아님 표기';}
+function long(o){var s=sk(o);return '「주식 거인 열전」 '+o.name+' 편 — 롱폼 대본 골격 (약 9분)\n\n0:00 오프닝 훅 (20초) — "'+o.one.replace(/\.$/,'')+'… 이 한 문장이 수십 년을 버틴 이유"\n0:20 오늘의 거인 소개 (60초) — '+o.era+', '+o.school+'\n1:20 철학 한 줄 (60초) — GIP 원칙 자막: '+o.maxim+'\n2:20 대표 방법 해부 (120초) — '+o.method+' · 도해 애니메이션\n4:20 오늘의 증권 스킬 (150초) — '+s[0]+': '+s[1]+' · 화면에서 함께 계산(가상 예시)\n6:50 한계와 반론 (60초) — '+o.limits+'\n7:50 내 노트에 옮길 5줄 (50초) — '+(o.check||[]).join(' / ')+'\n8:40 마무리·다음 화 예고 (20초) — "더 자세한 이야기는 책 「세계 거장들의 주식 비법」과 intelcore.kr에서"\n\n설명란 고지: 정보·교육 목적이며 특정 종목의 매매 권유가 아닙니다. 원칙 문장은 GIP 자체 집필입니다.';}
+function shortJ(o){var s=sk(o);return {episode_id:'giants-'+String(o.no).padStart(3,'0')+'-'+o.en.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,''),title:o.name+'에게 배우는 '+s[0]+' | 주식 거인 열전',hook:o.name+'라면 이 주식, 사기 전에 무엇부터 볼까?',scenes:[{narration:o.name+'라면 사기 전에 무엇부터 볼까요?',visual_prompt:'Typographic title card, name in serif gold on dark background, no portrait',duration_sec:5},{narration:'핵심은 한 줄. '+o.maxim,visual_prompt:'Single maxim line animated word by word',duration_sec:8},{narration:'오늘의 스킬, '+s[0]+'. '+s[1]+'.',visual_prompt:'Simple chart and formula animation, Korean labels',duration_sec:14},{narration:'단, 한계도 있습니다. '+o.limits,visual_prompt:'Warning icon with balance scale',duration_sec:8},{narration:'오늘 노트에 한 줄만 적어 보세요. '+((o.check||[])[0]||''),visual_prompt:'Notebook checklist, one line highlighted',duration_sec:7},{narration:'더 많은 거인 이야기는 인텔코어에서. 투자 권유가 아닙니다.',visual_prompt:'End card intelcore.kr',duration_sec:3}],description:o.name+'의 '+o.method+'을(를) 통해 '+s[0]+'을(를) 배웁니다. 정보·교육 목적이며 매매 권유·투자 자문이 아닙니다. 원칙 문장은 GIP 자체 집필입니다.\n더 자세한 기사는 thedailymoney.com에서 확인\n#주식공부 #'+o.name.replace(/\s/g,'')+' #'+s[0].replace(/\s/g,'')+' #주식거인열전',tags:['주식공부',o.name,s[0],'주식거인열전','인텔코어']};}
+function thumb(o){var s=sk(o),n=o.name;return ['"'+n+'"는 이걸 먼저 봤다',''+s[0]+', 5분이면 끝','사기 전에 이 숫자부터 — '+s[0],n+'의 한 줄, 수십 년을 버텼다','개미가 놓치는 단 하나: '+s[0]].map(function(t,i){return (i+1)+'. '+t}).join('\n')+'\n\n규칙: 인물 사진 대신 이름 타이포·도해 사용 · "무조건/100%/확실" 금지';}
+function card(o){var s=sk(o);return '1장(표지) '+o.name+'에게 배우는 '+s[0]+'\n2장 '+o.name+'은 누구? — '+o.era+' · '+o.school+'\n3장 핵심 한 줄 — '+o.maxim+' (GIP 원칙)\n4장 오늘의 스킬 — '+s[1]+'\n5장 한계와 체크 — '+o.limits+' / 더 보기 intelcore.kr\n\n캡션 끝: 더 자세한 기사는 thedailymoney.com에서 확인 · 팔로우하시면 「조찬우의 직설」을 매일 받아 보실 수 있습니다';}
+function sales(o){var s=sk(o);return '[책 소개 문구]\n'+o.name+'의 방법을 오늘의 한국 시장 언어로. 「세계 거장들의 주식 비법」은 대가 한 명마다 50쪽, 철학·방법·한계·실습(증권 스킬: '+s[0]+')을 담았습니다.\n\n[구매 버튼 옆 한 줄]\n대가 5인 × 50쪽, 오늘 바로 쓰는 점검표 포함\n\n[묶음 제안]\n5인 1권 → 20권 전집 → ALL-ACCESS 구독(칼럼·브리핑·책)\n\n[기관 영업 한 줄]\n직원·학생 금융 교육용: 대가 100인 교과서 + 책 + 영상 커리큘럼\n\n표기: 정보·교육 목적, 매매 권유 아님';}
+function render(){[].forEach.call($('tabs').children,function(b){b.className=b.dataset.t===tab?'on':''});$('chk').hidden=tab!=='chk';if(!cur)return;var o=cur;$('out').textContent=tab==='book'?book(o):tab==='long'?long(o):tab==='short'?JSON.stringify(shortJ(o),null,2):tab==='thumb'?thumb(o):tab==='card'?card(o):tab==='sales'?sales(o):'아래 점검기에 원고를 붙여 넣으세요.';}
+function dl(name,txt,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:type}));a.download=name;a.click();}
+$('cp').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($('out').textContent);this.textContent='복사됨';var b=this;setTimeout(function(){b.textContent='복사'},1200);};
+$('md').onclick=function(){if(!cur)return;var o=cur;dl('GIANTS_'+String(o.no).padStart(3,'0')+'_'+o.name+'.md','# '+o.name+' 기획안\n\n## 책\n'+book(o)+'\n\n## 롱폼\n'+long(o)+'\n\n## 썸네일\n'+thumb(o)+'\n\n## 카드 뉴스\n'+card(o)+'\n\n## 판매\n'+sales(o)+'\n','text/markdown');};
+$('js').onclick=function(){if(cur)dl(shortJ(cur).episode_id+'.json',JSON.stringify(shortJ(cur),null,2),'application/json');};
+$('run').onclick=function(){var t=$('ta').value,f=[];
+ var q=t.match(/[“"「『][^”"」』]{12,}[”"」』]/g)||[];if(q.length)f.push(['따옴표 인용 '+q.length+'곳 — 실제 어록이면 GIP 문장으로 바꾸세요',q.slice(0,5).join(' / ')]);
+ var s=t.match(/[^.\n]*(말했다|라고 했다|어록|명언|이렇게 썼다|said|wrote)[^.\n]*/g)||[];if(s.length)f.push(['어록·인용 표현 '+s.length+'곳',s.slice(0,3).join(' / ')]);
+ var h=t.match(/무조건|100%|확실히|반드시 오른|대박|수익 보장|원금 보장|지금 사라|강력 매수/g)||[];if(h.length)f.push(['과장·투자 권유 표현 '+h.length+'곳',Array.from(new Set(h)).join(', ')]);
+ var en=t.match(/[A-Za-z][A-Za-z ,'’;:-]{80,}/g)||[];if(en.length)f.push(['긴 영어 문장 '+en.length+'곳 — 원문 인용·번역 인용 의심',en.slice(0,2).join(' / ')]);
+ var src=/(출처|자료:|기준\))/.test(t),num=(t.match(/\d+(\.\d+)?\s?(%|배|억|조|달러)/g)||[]).length;if(num&&!src)f.push(['숫자 '+num+'개에 출처 표기가 없습니다','수치마다 출처와 날짜를 붙이세요']);
+ if(!/투자 권유|매매 권유|정보·교육/.test(t))f.push(['투자 권유 아님 고지가 없습니다','"정보·교육 목적이며 매매 권유가 아닙니다"를 넣으세요']);
+ $('res').innerHTML=f.length?f.map(function(x){return '<div class="flag bad"><b>'+x[0]+'</b><br>'+x[1].replace(/</g,'&lt;')+'</div>'}).join(''):'<div class="flag ok"><b>통과</b> — 인용·과장·출처 문제를 찾지 못했습니다. 최종 확인은 편집국이 합니다.</div>';};
+})();
+</script></body></html>
