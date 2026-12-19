@@ -1234,6 +1234,37 @@ document.addEventListener('keydown',function(e){if(M.hidden)return;if(e.key==='E
     </div>
   </div>
 </section>
+<section class="block" id="ql-easy" aria-labelledby="ql-easy-h"><style>
+#ql-easy .qe-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+#ql-easy .qe-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--surface);color:var(--ink);min-width:0}
+#ql-easy .qe-card h3{margin:0 0 10px;font-size:1.05rem}
+#ql-easy ol,#ql-easy ul{margin:0;padding-left:1.2em}#ql-easy li{margin:4px 0}
+#ql-easy dl{margin:0}#ql-easy dt{font-weight:700;margin-top:8px}#ql-easy dd{margin:2px 0 0;color:var(--muted)}
+#ql-easy .qe-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#ql-easy .qe-btns button,#ql-easy .qe-btns a{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+#ql-easy pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;font:inherit;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto}
+#ql-easy small{display:block;color:var(--muted);margin-top:8px}
+@media print{html.qe-printing body *{visibility:hidden!important}html.qe-printing #qe-note,html.qe-printing #qe-note *{visibility:visible!important}html.qe-printing #qe-note{position:absolute;left:0;top:0;width:100%}html.qe-printing #qe-note .qe-btns{display:none!important}}
+</style><div class="u-wrap">
+<div class="sec-head"><p class="eyebrow">Start · 처음 오신 분</p><div><h2 id="ql-easy-h">1분 안내 — 숫자가 어려울 때 이렇게 보세요</h2></div></div>
+<div class="qe-grid">
+<div class="qe-card"><h3>1분 안내</h3><ol><li>위 격자에서 통로 하나를 고릅니다(예: 거시).</li><li>'보는 지표'에서 이름 하나만 기억합니다.</li><li>'주의점'을 읽고 아래 카드로 저장합니다.</li></ol><div class="qe-btns"><a href="#lens">통로 고르러 가기</a></div></div>
+<div class="qe-card"><h3>어려운 말, 쉬운 말로</h3><dl><dt>통로</dt><dd>시장을 보는 창 하나. 금리·실적·수급처럼 한 가지 눈으로 봅니다.</dd><dt>수급</dt><dd>누가 사고 누가 파는지의 흐름(외국인·기관·개인).</dd><dt>지수화 0~100</dt><dd>서로 다른 숫자를 같은 눈금으로 맞춘 것. 그래프 값은 예시입니다.</dd></dl></div>
+<div class="qe-card" id="qe-note"><h3>고른 통로, 카드로 남기기</h3><pre id="qe-out" aria-live="polite">통로를 고르면 여기에 정리됩니다.</pre><div class="qe-btns"><button type="button" id="qe-save">이 기기에 저장</button><button type="button" id="qe-print">인쇄</button><button type="button" id="qe-share">공유</button></div><small id="qe-msg" aria-live="polite">이 기기 브라우저에만 저장됩니다. 예시 데이터 · 매매 신호 아님.</small></div>
+<div class="qe-card"><h3>다음 단계 — 인텔코어와 함께 읽기</h3><p>숫자로 본 흐름을 인텔코어 프리즘 브리핑에서 거시·산업·정책·투자자 네 갈래 해설로 이어 읽어 보세요.</p><div class="qe-btns"><a href="https://intelcore.kr/#briefing">인텔코어 브리핑 읽기</a><a href="https://intelcore.kr/#ic-easy">처음이면 3분 코스</a></div><small>GIP 패밀리 홈 · 투자 권유 아님</small></div>
+</div></div>
+<script>(function(){var D=document,o=D.getElementById('qe-out'),m=D.getElementById('qe-msg'),K='ql-lens-note';
+function tx(id){var e=D.getElementById(id);return e?e.textContent.trim():''}
+function li(id){var e=D.getElementById(id);if(!e)return '';return [].map.call(e.querySelectorAll('li'),function(x){return '· '+x.textContent.trim()}).join('\n')}
+function cur(){return '['+tx('lp-name')+' · '+tx('lp-code')+']\n보는 지표\n'+li('lp-ind')+'\n해석 순서\n'+li('lp-how')+'\n주의점: '+tx('lp-warn')+'\n— 큐렌즈 10대 통로(예시 데이터·매매 신호 아님) https://intelcore.kr/qlens.html#lens'}
+function upd(){if(D.getElementById('lp-ind')&&D.getElementById('lp-ind').children.length)o.textContent=cur()}
+try{var v=localStorage.getItem(K);if(v)o.textContent=v}catch(e){}
+var p=D.getElementById('lens-panel');if(p&&window.MutationObserver)new MutationObserver(upd).observe(p,{childList:true,subtree:true,characterData:true});
+D.getElementById('qe-save').onclick=function(){upd();try{localStorage.setItem(K,o.textContent);m.textContent='저장했습니다(이 기기).'}catch(e){m.textContent='이 브라우저에서는 저장할 수 없습니다.'}};
+D.getElementById('qe-print').onclick=function(){upd();var h=D.documentElement;h.classList.add('qe-printing');window.print();setTimeout(function(){h.classList.remove('qe-printing')},500)};
+D.getElementById('qe-share').onclick=function(){upd();var x=o.textContent;if(navigator.share){navigator.share({title:'큐렌즈 통로 메모',text:x}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(x).then(function(){m.textContent='복사했습니다. 붙여 넣어 공유하세요.'},function(){m.textContent='복사하지 못했습니다.'})}};
+})();</script>
+</section>
 <section class="block" id="axes" data-corner="three-axes" aria-labelledby="axes-t">
   <div class="u-wrap">
     <div class="sec-head">

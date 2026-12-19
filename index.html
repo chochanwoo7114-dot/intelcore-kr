@@ -1315,6 +1315,25 @@ document.getElementById('ie-save').onclick=function(){try{localStorage.setItem(K
 document.getElementById('ie-print').onclick=function(){if(!t.value)t.value=cur();var h=document.documentElement;h.classList.add('ie-printing');window.print();setTimeout(function(){h.classList.remove('ie-printing')},500)};
 document.getElementById('ie-share').onclick=function(){var x=cur()+'\n— 인텔코어 프리즘 브리핑 https://intelcore.kr/#briefing';if(navigator.share){navigator.share({title:'인텔코어 브리핑 메모',text:x}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(x).then(function(){m.textContent='복사했습니다. 붙여 넣어 공유하세요.'},function(){m.textContent='복사하지 못했습니다.'})}};})();</script>
 </section>
+<section class="sec" id="ic-more" aria-labelledby="ic-more-h"><style>
+#ic-more .im-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+#ic-more .im-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--surface);color:var(--ink);min-width:0}
+#ic-more .im-card h3{margin:0 0 10px;font-size:1.05rem}
+#ic-more ul{margin:0;padding-left:1.2em}#ic-more li{margin:4px 0}
+#ic-more .im-btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin-top:10px}
+#ic-more small{display:block;color:var(--muted);margin-top:8px}
+</style><div class="u-wrap">
+<span class="eyebrow">Trust · 근거와 다음 걸음</span>
+<h2 id="ic-more-h">근거 확인, 매주 알림, 짝꿍 홈 큐렌즈</h2>
+<div class="im-grid">
+<div class="im-card"><h3>근거·출처·기준일</h3><ul><li>브리핑 해설 기준일: 2026-11-15(예시 이슈 해설, 시장 전망 아님)</li><li>숫자 원문: 한국은행 경제통계시스템(ECOS) · 통계청 국가통계포털(KOSIS)</li><li>기업 공시 원문: 금융감독원 전자공시시스템(DART)</li><li>투자·세무·법률 판단이 필요하면 자격 있는 전문가와 상의하세요.</li></ul><small>GIP 자사 안내 · 투자 권유 아님</small></div>
+<div class="im-card"><h3>매주 월요일 아침, 브리핑 읽기 알림</h3><p>내 달력에 '인텔코어 아침 브리핑 읽기' 일정(매주 월 오전 8시)을 넣는 달력 파일(.ics)입니다.</p><button type="button" class="im-btn" id="im-ics">달력 파일 내려받기</button><small>알림 여부는 내 달력 앱에서 정합니다. GIP가 따로 연락하지 않습니다.</small></div>
+<div class="im-card"><h3>짝꿍 홈 — 큐렌즈</h3><p>여기서 읽은 뉴스를 큐렌즈 10대 통로에서 숫자로 읽는 법으로 이어 보세요.</p><a class="im-btn" href="https://intelcore.kr/qlens.html#lens">큐렌즈에서 숫자로 확인</a><small>GIP 패밀리 홈 · 예시 데이터로 읽는 법을 연습합니다.</small></div>
+</div></div>
+<script>(function(){var b=document.getElementById('im-ics');if(!b)return;b.onclick=function(){var d=new Date(),p=function(n){return(n<10?'0':'')+n},st=d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+'00Z';
+var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//intelcore.kr//briefing//KO','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:ic-weekly-briefing-'+st+'@intelcore.kr','DTSTAMP:'+st,'DTSTART;TZID=Asia/Seoul:20261221T080000','DTEND;TZID=Asia/Seoul:20261221T081500','RRULE:FREQ=WEEKLY;BYDAY=MO','SUMMARY:인텔코어 아침 브리핑 읽기','DESCRIPTION:https://intelcore.kr/#briefing','URL:https://intelcore.kr/#briefing','END:VEVENT','END:VCALENDAR'].join('\r\n');
+var u=URL.createObjectURL(new Blob([t],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='intelcore-briefing.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},500)}})();</script>
+</section>
 <section class="sec" id="masters" data-corner="masters" aria-labelledby="h-masters">
   <div class="u-wrap">
     <span class="eyebrow">Masters</span>
