@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[인공지능분석] AI 해킹, 이제 30분이면 내부망을 옮겨 다닌다 — AI 에이전트 신원 보안과 하이브리드 인프라 재편 | INTELCORE 지난 글 보관함</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#0E1B3D;--accent:#5B3FD6;--accent2:#16A3B8;--paper:#F5F6FA;--surface:#fff;--muted:#4A5573;--line:#D6DAE7;--amber:#B9741A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.top{background:var(--ink);color:#fff;padding:12px 16px}.top a{color:#fff;text-decoration:none;font-weight:700}.top span{opacity:.7;font-size:14px;margin-left:8px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.kick{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:8px 0 10px}
+.sub{font-size:18px;color:var(--muted);margin:0 0 14px;font-weight:500}
+.meta{font-size:14px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:20px}
+figure{margin:0 0 22px}figure img{width:100%;height:auto;border-radius:12px;display:block;background:#e9ecf3}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.lead{font-size:19px;font-weight:500;border-left:4px solid var(--accent);padding-left:14px;margin:0 0 22px}
+h2{font-family:"Noto Serif KR",serif;font-size:24px;line-height:1.35;margin:32px 0 10px}
+p{margin:0 0 16px}
+.desk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0}
+.desk b{display:block;margin-bottom:8px}.desk ol{margin:0;padding-left:20px}
+.note{font-size:14px;color:var(--muted);background:#fff8ec;border:1px solid #f0d9b0;border-radius:10px;padding:10px 14px}
+.more{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:700;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9ecf3}
+.card div{padding:14px 16px}.card h3{font-family:"Noto Serif KR",serif;font-size:20px;line-height:1.35;margin:4px 0 6px}.card p{font-size:15px;color:var(--muted);margin:0}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+</style><style>.wrap img{max-width:100%;height:auto}.wrap table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}.wrap td,.wrap th{border:1px solid #D6DAE7;padding:6px}</style></head>
+<body><div class="top"><a href="https://intelcore.kr/">INTELCORE 인텔코어</a><span>지난 글 보관함</span></div>
+<main class="wrap"><article><div class="kick">INTELCORE 지난 글 · 2026-11-19</div><h1>[인공지능분석] AI 해킹, 이제 30분이면 내부망을 옮겨 다닌다 — AI 에이전트 신원 보안과 하이브리드 인프라 재편</h1>
+<div class="meta">2026년 11월 19일 인텔코어 블로그에 실렸던 글입니다. 내용은 그때 기준입니다.</div>
+
+<p><strong>[인공지능분석] 조찬우 대기자/칼럼니스트</strong> · 데일리머니 2026.11.19 게재 칼럼 재가공</p>
+
+
+
+<blockquote class="wp-block-quote"><p>핵심 3줄 — ① 공격자가 처음 침투한 뒤 내부의 다른 시스템으로 옮겨 가는 시간이 평균 29분, 가장 빠른 사례는 27초까지 줄었다. ② 사람 대신 시스템에 접속하는 AI 에이전트가 새로운 '신원'으로 관리 대상이 됐다. ③ 클라우드는 끝나지 않았다. 민감한 업무는 사내, 유연한 업무는 클라우드로 나누는 하이브리드 재편이 정확한 그림이다.</p></blockquote>
+
+
+
+<h2>30분이면 끝나는 침투, 사람이 회의를 열 시간도 없다</h2>
+
+
+
+<p>CrowdStrike의 2026년 위협 보고서에 따르면 공격자가 첫 침투 후 조직 안의 다른 시스템으로 옮겨 가는 '돌파 시간'은 평균 29분으로, 1년 전보다 65% 빨라졌다. 가장 빠른 사례는 27초였고, 침투 4분 만에 데이터를 빼내기 시작한 경우도 있었다. AI가 정찰과 맞춤형 피싱을 자동화하면서 공격 속도가 사람의 대응 속도를 앞질렀다. 시그니처에 의존하는 기존 백신과 경계선 방화벽만으로는 정상 사용자처럼 위장한 공격을 걸러내기 어렵다.</p>
+
+
+
+<h2>AI 에이전트, 마스터키를 쥔 '비인간 신원'</h2>
+
+
+
+<p>AI 에이전트는 사람보다 많은 시스템에 24시간 접속한다. 하나의 에이전트 계정이나 세션이 탈취되면 기업 핵심 기밀으로 가는 길이 통째로 열린다. 옥타는 AI 에이전트를 찾아 등록하고, 권한을 표준화하고, 이상 행동 시 즉시 접속을 끊는 'Okta for AI Agents'를 2026년 4월 30일 정식 출시했고, 국내에서도 총판과 보안 기업을 통해 공급을 넓히고 있다. 2026년 Verizon 침해 보고서에서 자격증명 악용은 공격 과정 어딘가에서 39%의 침해에 등장했다. 최초 침투 경로 1위는 취약점 악용(31%)으로 바뀌었지만, 결국 공격이 얼마나 멀리 가느냐는 '누가 무엇에 접근할 수 있느냐'가 좌우한다.</p>
+
+
+
+<h2>국내에서 이미 현실이 됐다</h2>
+
+
+
+<p>9월 30일 신한은행에서 AI 에이전트를 이용한 해킹으로 고객 약 2만5천 명의 정보가 유출됐다. 9월 30일부터 11월 3일까지 금융권 37개사에서 40건의 침해 사고가 신고됐고, 약 47만3천 건의 정보 유출과 약 10억 원의 자금 탈취가 보고됐다. 금융위원회는 11월 18일 총자산 2조 원 이상·종업원 300명 이상 금융회사의 취약점 점검을 연 1회에서 2회로 늘리고, 간접적으로 연결된 주변 시스템까지 의무 점검 대상에 넣는 규정 개정을 예고했다. 대형 금융사가 탐지한 공격 정보를 전 금융권이 공유하는 체계도 12월 시범 운영에 들어간다.</p>
+
+
+
+<p>기간망도 예외가 아니다. 한국전력에서는 직원 2만4천여 명의 정보가 외부 웹페이지에 노출됐고, 이후 직원 408명의 안면인증 정보와 CCTV 1만4,957대의 접속 정보까지 유출된 사실이 확인됐다. 원인은 협력업체를 통한 유출과 외부 해킹 가능성을 모두 열어 두고 조사 중이다. 유출된 소속·직급·연락처는 그 자체로 정밀 피싱의 재료가 된다.</p>
+
+
+
+<h2>클라우드의 종말이 아니라 '클라우드 독점'의 종말</h2>
+
+
+
+<p>AI 시대 인프라의 흐름은 한쪽으로의 귀환이 아니라 재배치다. 시스코가 의뢰한 옴디아 조사(IT 리더 1,201명)에서 96%가 클라우드·사내 서버·엣지를 섞어 AI를 운영하고 있었고, 60%는 이미 일부 AI 업무를 사내 서버로 되돌렸다. 반대로 AI를 돌리기 가장 알맞은 곳으로 사내 서버를 꼽은 비율이 1년 새 크게 줄었다는 조사도 있다. 비용 역시 조건에 따라 다르다. 장기간 상시 가동하는 추론 업무는 사내가, 변동이 큰 서비스는 클라우드가 유리한 경우가 많다. 민감 데이터와 제어망은 사내에, 확장이 필요한 영역은 클라우드에 두는 하이브리드가 현실적인 답이다.</p>
+
+
+
+<h2>생존 해법: 신원, 제로 트러스트, 자동 대응</h2>
+
+
+
+<p>첫째, 사람뿐 아니라 모든 AI 에이전트·API·자동화 봇에 고유 신원을 주고 최소 권한만 부여하며 행동을 실시간으로 감시한다. 둘째, 경계선 방어에 기대지 말고 내부망 이동 자체를 막는 제로 트러스트 구조로 바꾼다. 셋째, 29분 안에 끝나는 공격에 맞서 이상 징후를 자동으로 찾아 세션을 끊는 자동 대응 체계를 갖춘다. 투자자라면 보안·인프라 분야를 볼 때 테마보다 실제 금융·공공 고객 레퍼런스와 반복 매출을 확인해야 한다.</p>
+
+
+
+<p><em>크로스체크 메모: 원문의 '방화벽 2시간'은 CrowdStrike 2026 보고서 기준 평균 29분·최단 27초로, '침해의 80%가 계정 탈취'는 Verizon 2026 DBIR 기준 39%로, '78%가 온프레미스 선호'는 시스코·옴디아 2026 조사(하이브리드 96%, 일부 사내 회귀 60%)로 바로잡았다. 한전 사고 원인은 조사 중임을 반영했다.</em></p>
+
+
+
+<p>▶ 원문 보기: <a href="https://www.thedailymoney.com/news/articleView.html?idxno=1147850">데일리머니 — 국가 인프라 비상등, 방화벽 2시간 만에 뚫는 AI 해킹</a><br>※ 이 글은 정보 제공용 분석이며 투자 권유가 아닙니다.</p>
+
+<p style="margin-top:28px"><a href="./">← 지난 글 보관함</a> · <a href="../">「조찬우의 직설」 칼럼 목록</a></p></article></main>
+<footer style="border-top:1px solid #D6DAE7;margin-top:30px;padding:18px 16px;font-size:14px;color:#4A5573;text-align:center">INTELCORE 인텔코어 · 운영 국회일보사 · 02-783-3114 · news@dailypress.co.kr</footer></body></html>

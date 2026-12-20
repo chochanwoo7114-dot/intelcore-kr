@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 거품론 점검: 그록 보안 사태·오픈AI 적자, 그리고 수혜 논리 — 사실·출처 중심 보완 | INTELCORE 지난 글 보관함</title><meta name="robots" content="noindex,follow"><link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#0E1B3D;--accent:#5B3FD6;--accent2:#16A3B8;--paper:#F5F6FA;--surface:#fff;--muted:#4A5573;--line:#D6DAE7;--amber:#B9741A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.8 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.top{background:var(--ink);color:#fff;padding:12px 16px}.top a{color:#fff;text-decoration:none;font-weight:700}.top span{opacity:.7;font-size:14px;margin-left:8px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.kick{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.02em}
+h1{font-family:"Noto Serif KR",serif;font-size:clamp(28px,5vw,40px);line-height:1.25;margin:8px 0 10px}
+.sub{font-size:18px;color:var(--muted);margin:0 0 14px;font-weight:500}
+.meta{font-size:14px;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin-bottom:20px}
+figure{margin:0 0 22px}figure img{width:100%;height:auto;border-radius:12px;display:block;background:#e9ecf3}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.lead{font-size:19px;font-weight:500;border-left:4px solid var(--accent);padding-left:14px;margin:0 0 22px}
+h2{font-family:"Noto Serif KR",serif;font-size:24px;line-height:1.35;margin:32px 0 10px}
+p{margin:0 0 16px}
+.desk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:30px 0}
+.desk b{display:block;margin-bottom:8px}.desk ol{margin:0;padding-left:20px}
+.note{font-size:14px;color:var(--muted);background:#fff8ec;border:1px solid #f0d9b0;border-radius:10px;padding:10px 14px}
+.more{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px;font-weight:700;margin:8px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#e9ecf3}
+.card div{padding:14px 16px}.card h3{font-family:"Noto Serif KR",serif;font-size:20px;line-height:1.35;margin:4px 0 6px}.card p{font-size:15px;color:var(--muted);margin:0}
+.nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;font-size:15px}
+</style><style>.wrap img{max-width:100%;height:auto}.wrap table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}.wrap td,.wrap th{border:1px solid #D6DAE7;padding:6px}</style></head>
+<body><div class="top"><a href="https://intelcore.kr/">INTELCORE 인텔코어</a><span>지난 글 보관함</span></div>
+<main class="wrap"><article><div class="kick">INTELCORE 지난 글 · 2026-11-12</div><h1>AI 거품론 점검: 그록 보안 사태·오픈AI 적자, 그리고 수혜 논리 — 사실·출처 중심 보완</h1>
+<div class="meta">2026년 11월 12일 인텔코어 블로그에 실렸던 글입니다. 내용은 그때 기준입니다.</div>
+
+<p><em>※ 본 글은 교육·참고 목적의 분석이며, 매매 권유·투자자문이 아닙니다. 특정 종목의 매수·매도를 권하지 않으며, 기업 관련 의혹·사고 원인은 모두 보도·분석을 귀속한 것으로 확정된 사실이 아닙니다.</em></p>
+
+
+
+<h2>핵심 사실 (출처 확인)</h2>
+
+
+
+<ul>
+<li>xAI의 ‘Grok Build’로 만든 앱 약 35,578개가 ‘기본 공개’ 설정 탓에 누구나 접근 가능한 상태로 노출됐다고 보안업계가 보고했다. (<a href='https://labs.cloudsecurityalliance.org/research/csa-research-note-grok-build-apps-exposed-by-default-2026111/'>Cloud Security Alliance</a>·<a href='https://cybernews.com/security/groks-data-leak-spacexsi/'>Cybernews</a>, 2026-11)</li>
+<li>오픈AI는 최근 분기 매출 약 100억 달러에도 영업손실이 약 109억 달러로 확대된 것으로 보도됐다. (<a href='https://www.forbes.com/sites/gabrielalinzainescu/2026/11/11/openai-revenue-hits-10-billion-as-losses-reach-109-billion/'>Forbes</a>, 2026-11-11)</li>
+</ul>
+
+
+
+<h2>팩트체크: 모델 결함인가, 운영 관리 문제인가</h2>
+
+
+
+<p>그록 노출 사태의 성격을 두고, 보안업계는 이를 AI 모델 알고리즘의 결함이 아니라 ‘기본 공개(public-by-default)’ 설정과 앱 빌더의 노출 패턴, 즉 운영·설정 관리 문제로 분석한다(CSA). 즉 ‘AI가 위험하다’기보다 ‘배포·권한 설정을 잘못 관리했다’에 가깝다는 것이다. 다만 개별 기업의 과실 여부·책임 범위는 조사와 공식 확인이 필요하며, 이 글은 이를 단정하지 않는다.</p>
+
+
+
+<h2>AI 수익성 딜레마: 매출은 느는데 손실은 더 큰다</h2>
+
+
+
+<p>오픈AI의 사례는 생성형 AI 선두 개발사조차 ‘팔수록 적자’ 구조에 놓일 수 있음을 보여준다. 매출 약 100억 달러에도 영업손실이 약 109억 달러로 보도됐는데(Forbes, 2026-11-11), 보도는 GPU 감가상각과 대규모 연구개발비를 손실의 축으로 지목한다. 이 숫자는 보도 기준이며, 회계 기준·기간 정의에 따라 달라질 수 있다.</p>
+
+
+
+<h2>전력·인프라 병목</h2>
+
+
+
+<p>데이터센터 급증에 따른 전력망 과부하, 냉각수·소음·지역 수용성 문제는 여러 매체가 공통으로 지적하는 AI 인프라의 병목이다. 구체적 소음·인허가·소송 사례는 지역·건마다 다르므로, 인용 시 개별 출처와 날짜를 병기해야 한다(본문에서는 일반적 흐름만 다룬다).</p>
+
+
+
+<h2>수혜 논리: ‘개발사’보다 ‘구축·운영사’ (종목 추천 아님)</h2>
+
+
+
+<p>거품 우려 국면에서 시장의 관심은 ‘모델을 만드는 쪽’에서 ‘모델을 안전하게 구축·운영하는 쪽’으로 옮겨갈 수 있다는 분석이 있다. 이 틀에서 보안·폐쇄망 구축 역량을 갖춘 시스템통합(SI)·AX 기업, 그리고 수익성·거버넌스를 강조하는 상장 후보(예: 앤트로픽 IPO 거론)가 거론된다. 특정 기업(예: 일부에서 언급되는 LG CNS 등)은 ‘수혜 가능성이 거론되는 사례’로 소개하는 것이며, 본 글은 어떤 종목의 매수도 권하지 않는다. 실제 수혜 여부는 수주·실적·마진으로 확인돼야 한다.</p>
+
+
+
+<h2>CANSLIM 관점 (정량 근거 필요)</h2>
+
+
+
+<p>CANSLIM(오닐) 틀로 ‘구축·운영 수혜’ 후보를 점검한다면, C·A(실적 증가율), N(신규 모멘텀), L(주도력), I(기관 수급), M(시장 방향)을 각각 수치로 확인해야 한다. 아래 칸은 공개 자료의 출처·기준일로 채워야 하며, 수치 없는 ‘프레임만의 적용’은 지양한다.</p>
+
+
+
+<figure class='wp-block-table'><table><thead><tr><th>팩터</th><th>확인할 것</th><th>수치(출처·기준일 기입)</th></tr></thead><tbody>
+<tr><td>C 분기 실적</td><td>매출·영업이익 증가율</td><td>___% (출처·기준일 ___)</td></tr>
+<tr><td>A 연간 실적</td><td>연간 이익 추세</td><td>___% (출처 ___)</td></tr>
+<tr><td>N 신규 모멘텀</td><td>AX·보안 수주·신사업</td><td>___ (출처 ___)</td></tr>
+<tr><td>L 주도력</td><td>상대강도·업종 지위</td><td>RS ___ (출처 ___)</td></tr>
+<tr><td>I 기관 수급</td><td>기관 순매수</td><td>___ (출처 ___)</td></tr>
+<tr><td>M 시장 방향</td><td>지수·심리</td><td>___ (출처 ___)</td></tr>
+</tbody></table></figure>
+
+
+
+<h2>결론: 테마가 아니라 병목 해결력</h2>
+
+
+
+<p>AI 거품 논쟁의 핵심은 ‘AI가 끝났다’가 아니라 ‘누가 보안·수익성·전력이라는 병목을 실제로 푸는가’이다. 투자자는 검증되지 않은 테마주에 뇌동매매하기보다, 수주·실적·마진 같은 확인 가능한 지표로 옥석을 가리는 편이 안전하다. 이 글의 수치와 사례는 모두 출처·기준일을 전제로 하며, 추후 사실관계가 바뀔 수 있다.</p>
+
+
+
+<h3>투자 정보·교육 고지</h3>
+
+
+
+<p>본 글은 교육·참고 목적의 분석이며, 특정 종목의 매매를 권유하거나 투자자문을 제공하지 않습니다. 기업 사고·의혹의 원인은 보도·분석을 귀속한 것으로 확정된 사실이 아닙니다. 투자 판단과 그 결과의 책임은 전적으로 투자자 본인에게 있습니다.</p>
+
+
+
+<h2>출처</h2>
+
+
+
+<ul>
+<li><a href='https://labs.cloudsecurityalliance.org/research/csa-research-note-grok-build-apps-exposed-by-default-2026111/'>Cloud Security Alliance, ‘Exposed Grok Apps and the AI App-Builder Leak Pattern’ (2026-11)</a></li>
+<li><a href='https://cybernews.com/security/groks-data-leak-spacexsi/'>Cybernews, ‘Grok doxxes thousands of apps’ (2026-11)</a></li>
+<li><a href='https://www.forbes.com/sites/gabrielalinzainescu/2026/11/11/openai-revenue-hits-10-billion-as-losses-reach-109-billion/'>Forbes, ‘OpenAI Revenue Hits $10 Billion As Losses Reach $10.9 Billion’ (2026-11-11)</a></li>
+</ul>
+
+
+
+<p>※ 확인 기준일 2026-11-13(KST). 정량 수치·개별 기업 사례는 출처·기준일을 병기해 검증 후 인용한다.</p>
+
+<p style="margin-top:28px"><a href="./">← 지난 글 보관함</a> · <a href="../">「조찬우의 직설」 칼럼 목록</a></p></article></main>
+<footer style="border-top:1px solid #D6DAE7;margin-top:30px;padding:18px 16px;font-size:14px;color:#4A5573;text-align:center">INTELCORE 인텔코어 · 운영 국회일보사 · 02-783-3114 · news@dailypress.co.kr</footer></body></html>
