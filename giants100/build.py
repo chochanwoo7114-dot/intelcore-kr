@@ -35,7 +35,7 @@ ul.r{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repe
 <section style="padding-top:0"><div class="w"><h2>저작권 리스크 차단 10원칙</h2><p class="ld">법적 위험을 0으로 만드는 마법은 없습니다. 대신 위험이 생기는 길목 열 군데를 원칙과 자동 점검으로 막습니다.</p><ul class="r">{rul}</ul></div></section>
 <section style="padding-top:0"><div class="w"><h2>영업·수익화 구조 10</h2><p class="ld">한 번 쓴 원고가 다섯 가지 상품이 되도록 설계했습니다.</p><ul class="r">{sal}</ul></div></section>
 <section id="yt" style="padding-top:0"><div class="w"><h2>유튜브 「주식 거인 열전」 — 증권 스킬을 자연스럽게</h2><div class="yt"><video src="media/ep01.mp4" poster="media/ep01-thumb.jpg" controls playsinline preload="none"></video><div><p class="ld">한 편에 대가 한 명, 그리고 그 대가의 방법으로 익히는 증권 스킬 한 가지. 이야기를 따라가다 보면 PBR·PER·현금흐름 같은 숫자를 자연스럽게 읽게 됩니다.</p><ol><li><b>1화</b> 그레이엄의 안전마진 — PBR로 "싸다"를 재는 법</li><li>2화 버핏의 해자 — ROE로 좋은 회사 고르기 (제작 예정)</li><li>3화 린치의 생활 속 종목 — PEG로 성장값 따지기 (제작 예정)</li><li>4화 보글의 인덱스 — 수수료가 수익을 먹는 계산 (제작 예정)</li><li>5화 템플턴의 역발상 — 비관이 극에 달할 때의 지표 (제작 예정)</li></ol><p class="nt">모든 영상은 정보·교육 목적이며 특정 종목의 매매 권유가 아닙니다. 인물의 실제 어록·사진을 쓰지 않고 GIP 자체 그래픽과 문장으로 만듭니다.</p></div></div></div></section>
-<section style="padding-top:0"><div class="w"><p class="nt">운영 국회일보사 · 출판사 신고 제2026-000457호 · 판매·결제 대행 지팍스 · 대표전화 02-783-3114 · 원칙 문장은 인물의 실제 어록이 아니라 GIP 자체 집필입니다.</p></div></section>
+<section style="padding-top:0"><div class="w"><p class="nt">운영 지팍스(GIPAX) · 출판사 신고 제2026-000457호 · 판매·결제 대행 지팍스 · 대표전화 02-783-3114 · 원칙 문장은 인물의 실제 어록이 아니라 GIP 자체 집필입니다.</p></div></section>
 </main><script src="https://baroapp.kr/shared/gip-shared.js?v=27" defer></script></body></html>'''
 open('giants100/index.html','w',encoding='utf-8').write(html_)
 print(len(V),[ (v['no'],v['title']) for v in V])
